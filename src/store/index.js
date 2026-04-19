@@ -7,6 +7,24 @@ import ajax from '../config/ajax'
 
 Vue.use(Vuex)
 
+const initHistoryList = () => {
+	try {
+		const saved = localStorage.getItem('quiz_history_list')
+		return saved ? JSON.parse(saved) : []
+	} catch (e) {
+		return []
+	}
+}
+
+const initUserAccount = () => {
+	try {
+		const saved = localStorage.getItem('quiz_user_account')
+		return saved ? saved : ''
+	} catch (e) {
+		return ''
+	}
+}
+
 const state = {
 	level: '第一周', //活动周数
 	itemNum: 1, // 第几题
@@ -169,6 +187,8 @@ const state = {
 		}]
 	}],
 	answerid: [], //答案id
+	userAccount: initUserAccount(), // 用户账号
+	historyList: initHistoryList() // 答题历史列表
 }
 
 export default new Vuex.Store({

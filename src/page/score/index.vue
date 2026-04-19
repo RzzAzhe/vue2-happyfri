@@ -32,6 +32,7 @@ export default {
 	created(){
         this.computedScore();
         this.getScoreTip();
+        this.saveQuizHistory();
         document.body.style.backgroundImage = 'url(./static/img/4-1.jpg)';
     },
     methods: {
@@ -51,6 +52,12 @@ export default {
         getScoreTip: function (){
           let index = Math.ceil(this.score/20)-1;
           this.scoreTips = this.scoreTipsArr[index];
+        },
+        //保存答题历史
+        saveQuizHistory: function (){
+            this.$store.dispatch('saveHistory', {
+                score: this.score
+            });
         }
     },
 }
