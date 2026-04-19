@@ -11,5 +11,13 @@ export default {
 	//初始化信息
 	initializeData({ commit }) {
 		commit('INITIALIZE_DATA');
+	},
+	// 设置用户账号
+	setUserAccount({ commit }, account) {
+		commit('SET_USER_ACCOUNT', account);
+	},
+	// 保存答题历史
+	saveHistory({ commit }, historyItem) {
+		commit('SAVE_HISTORY', historyItem);
 	}
 }
